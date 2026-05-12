@@ -29,11 +29,10 @@
       --accent-green:#16a34a;
     }
     *{box-sizing:border-box}
-    html,body{height:100%}
     html, body{
       height:100%;
       min-height: 100%;
-      background-color: #07050a; /* matches your theme base */
+      background-color: #07050a;
     }
 
     body{
@@ -1478,14 +1477,6 @@ header::after{
     padding: 12px 0 !important;
   }
 
-  .adjust-btn{
-    width: 44px !important;
-    height: 44px !important;
-    border-radius: 16px !important;
-    font-size: 22px !important;
-    line-height: 1 !important;
-  }
-
   /* Quick amount chips: slightly tighter */
   .quick-row{
     gap: 10px !important;
@@ -1536,7 +1527,7 @@ body{
     </div>
     <div id="chipNetwork" class="chip">Base • Mainnet • (8453)</div>
     <div class="top-actions">
-      <button id="btnSwitch" class="btn small ghost">Switch network</button>
+      <button id="btnSwitch" class="btn small ghost">Use Base Sepolia</button>
       <button id="btnConnect" class="btn small ghost" onclick="connect()">Connect Wallet</button>
       <button id="btnWalletConnect" class="btn small ghost">Wallet Connect</button>
     </div>
@@ -1600,7 +1591,7 @@ body{
         </div>
       </div>
 
-      <div style="margin-top:14px">
+      <div style="margin-top:18px;border-top:1px solid var(--border);padding-top:16px">
         <div class="label">Join Deadline</div>
         <div class="row wrap">
           <div class="quick-row">
@@ -1620,7 +1611,7 @@ body{
       </div>
 
       <div style="margin-top:12px">
-        <div class="label">Resolve deadline</div>
+        <div class="label">Resolve Deadline</div>
         <div class="row wrap">
           <div class="quick-row">
             <button class="quick-chip" data-resolve="30">+30m</button>
@@ -1670,7 +1661,7 @@ body{
         </div>
 
         <div class="vote-buttons">
-          <button id="btnIWon" class="btn ghost" style="width:100%">I Won</button>
+          <button id="btnIWon" class="btn primary" style="width:100%">I Won</button>
           <button id="btnILost" class="btn ghost" style="width:100%">Opponent Won</button>
         </div>
 
@@ -1704,12 +1695,11 @@ body{
   <div class="summary-card">
     <div class="summary-top">
       <div id="sbState" class="state-pill">Not connected</div>
-      <div id="chipFeeBottom" class="chip badge">Fee 2.5%</div>
       <div id="chipNetworkBottom" class="chip">Base • Mainnet • (8453)</div>
     </div>
     <div class="summary-row">
       <span class="summary-label">Wallet</span>
-      <span id="sbWalletNet" class="summary-value">Wallet: not connected</span>
+      <span id="sbWalletNet" class="summary-value">Not connected</span>
     </div>
 
     <div class="summary-row">
@@ -1880,7 +1870,7 @@ async function updateWalletNetworkLabel(){
   const el = $('sbWalletNet');
   if(!el) return;
   if(!provider){
-    el.textContent = 'Wallet: not connected';
+    el.textContent = 'Not connected';
     return;
   }
   try{
@@ -1888,11 +1878,11 @@ async function updateWalletNetworkLabel(){
     const chainId = Number(net.chainId.toString());
     let label;
     if(chainId===8453){
-      label = 'Wallet: Base Mainnet (8453)';
+      label = 'Base Mainnet (8453)';
     }else if(chainId===84532){
-      label = 'Wallet: Base Sepolia (84532)';
+      label = 'Base Sepolia (84532)';
     }else{
-      label = `Wallet: chainId ${chainId}`;
+      label = `Chain ${chainId}`;
     }
     el.textContent = label;
 
@@ -2631,7 +2621,7 @@ async function connect(){
     $('sbState').textContent = 'Not connected';
     $('sbState').classList.remove('ok');
     const w = $('sbWalletNet');
-    if(w) w.textContent = 'Wallet: not connected';
+    if(w) w.textContent = 'Not connected';
   }
 }
 
@@ -2728,7 +2718,7 @@ async function connectWithWalletConnect(){
     $('sbState').textContent = 'WalletConnect failed or canceled';
     $('sbState').classList.remove('ok');
     const w = $('sbWalletNet');
-    if(w) w.textContent = 'Wallet: not connected';
+    if(w) w.textContent = 'Not connected';
     if(wcProvider){
       wcProvider = null;
     }
