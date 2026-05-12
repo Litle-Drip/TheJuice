@@ -4,6 +4,8 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>The Juice — Crypto Escrow Challenges</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <meta name="color-scheme" content="dark">
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.2/ethers.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -2075,7 +2077,7 @@ async function refreshBetStatus(targetId = 'actionStatus'){
         `⚠️ Votes conflict.\n` +
         `Creator: ${voteLabel(ch.challengerVote)}\n` +
         `Opponent: ${voteLabel(ch.participantVote)}\n\n` +
-        `For payout, both votes must match. If this is wrong, both players should re-check and submit the same result.`
+        `For payout, both votes must match. Votes are permanent and cannot be changed. If the resolve deadline passes, use "Request Refund".`
       );
       return;
     }
@@ -2261,8 +2263,8 @@ async function maybeShowOutcomePopup(force = false){
 
     const noOpponent = (opponent === ethers.ZeroAddress);
 
-    // Votes agree if both non-zero and equal (covers your current pattern)
-    const votesAgree = (creatorVote === opponentVote) && !(creatorVote === 0 && opponentVote === 0 && now > resolveDeadline);
+    // Votes agree only if both non-zero and equal
+    const votesAgree = (creatorVote !== 0 && opponentVote !== 0 && creatorVote === opponentVote);
 
     // Determine winner if payout happened
     // Supports common encodings:
@@ -2819,10 +2821,10 @@ async function doCreate(){
   }catch(e){
     console.error('openChallenge error', e);
     showError(e, 'createStatus');
+    closeTxModal();
   }finally{
     if (btn) btn.disabled = false;
   }
-  closeTxModal();
 }
 
 async function doJoin(){
@@ -2871,13 +2873,13 @@ async function doJoin(){
     });
 
     $('actionStatus').textContent = '✅ Joined challenge';
-}catch(e){
+  }catch(e){
     console.error('joinChallenge error', e);
     showError(e, 'actionStatus');
+    closeTxModal();
   }finally{
     if (btn) btn.disabled = false;
   }
-  closeTxModal();
 }
 
 async function doVote(iWon){
