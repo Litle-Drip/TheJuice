@@ -353,28 +353,10 @@ body.modal-open{
     const code     = document.getElementById('code');
     const status   = document.getElementById('status');
     const submit   = document.getElementById('submit');
-function openModal(){
-  overlay.classList.add('show');
-  overlay.setAttribute('aria-hidden','false');
-  document.body.classList.add('modal-open');      // ⬅️ add this
-  setTimeout(()=>code.focus(), 50);
-}
-
 function closeAfter(msgClass, msg){
   status.className = msgClass; status.textContent = msg;
-  setTimeout(()=>{ window.location.href = '/index.html'; }, 1200);
+  setTimeout(()=>{ window.location.href = REDIRECT_TO; }, 1200);
 }
-
-// Keep your existing handlers…
-
-// Also let tapping the backdrop close AND re-enable scroll:
-overlay.addEventListener('click', (e)=>{
-  if(e.target === overlay){
-    overlay.classList.remove('show');
-    overlay.setAttribute('aria-hidden','true');
-    document.body.classList.remove('modal-open'); // ⬅️ add this
-  }
-});
 
     let submitting = false;
     let lastFocus = null;
